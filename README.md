@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LeadPrism study abroad landing page
 
-## Getting Started
+**A one-page site for a study abroad consultancy, with an enquiry form that sends leads to a Google Apps Script.**
 
-First, run the development server:
+[Live demo](https://leadprism-study-abroad-landing.vercel.app)
+
+![Landing page with the consultation form](docs/screenshot.png)
+
+## Features
+
+- Hero section with a consultation form above the fold
+- Form checks for name, phone number and destination before anything is sent
+- Loading, success and error states
+- Destinations and testimonials sections, responsive on phones
+
+## Tech stack
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Google Apps Script
+
+## How to run
+
+Needs Node.js 20.9 or newer.
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:8080.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Set `NEXT_PUBLIC_GOOGLE_SCRIPT_URL` in `.env.local` to the URL of your own Apps Script web app. The script must accept a POST whose body is JSON with `name`, `phone`, `email`, `city`, `destination`, `qualification`, `ielts` and `intake`. Without the URL, the form shows an error.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Check the code with `npm run lint` and `npm run build`.
 
-## Learn More
+## Limitations
 
-To learn more about Next.js, take a look at the following resources:
+The form posts with `no-cors`, so the browser cannot read the reply. It shows "Application Received" whenever the request leaves the browser, even if the script then fails. A Next.js route that forwards the request would fix this.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What I learned
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- How to collect leads without running a backend, and what the `no-cors` shortcut costs in error handling.
+- How to keep a form's values, errors and submit state together in one React component.

@@ -48,7 +48,7 @@ export default function ConsultationForm() {
                 throw new Error("Missing NEXT_PUBLIC_GOOGLE_SCRIPT_URL environment variable");
             }
 
-            // Submit using the exact logic requested by the user
+            // Post the form to the Google Apps Script web app
             await fetch(GOOGLE_SCRIPT_URL, {
                 method: "POST",
                 mode: "no-cors", // Crucial for GAS redirects and CORS issues on simple POSTs
